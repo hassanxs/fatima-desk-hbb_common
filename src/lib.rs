@@ -255,9 +255,9 @@ where
 }
 
 pub fn is_valid_custom_id(id: &str) -> bool {
-    // Fatima Desk: the ID is always 9 digits, like the auto-generated ones;
+    // Fatima Desk: digits only, not starting with 0;
     // names go in the alias instead. The server refuses an ID already in use.
-    regex::Regex::new(r"^[1-9][0-9]{8}$")
+    regex::Regex::new(r"^[1-9][0-9]{5,8}$")
         .unwrap()
         .is_match(id)
 }
